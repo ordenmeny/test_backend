@@ -3,16 +3,15 @@ from fastapi_app.api.router import router
 from fastapi_app.core.limiter import limiter
 import uvicorn
 from slowapi.middleware import SlowAPIMiddleware
-from slowapi.errors import RateLimitExceeded
-from slowapi import _rate_limit_exceeded_handler
+from fastapi_app.core.register_handlers import register_exception_handlers
 
 app = FastAPI()
 
 app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
 app.include_router(router)
+register_exception_handlers(app)
 
 if __name__ == "__main__":
     uvicorn.run(

@@ -1,10 +1,12 @@
 from fastapi import APIRouter, Request
 from fastapi_app.core.limiter import limiter
+from .responses import ex_response
 from .schemas import ParticipantSchema
+from fastapi_app.core import slowapi_limit
 
 router = APIRouter()
 
-@router.post("/send_form")
-@limiter.limit("7/day")
+@router.post("/send_form", responses=ex_response)
+@limiter.limit(slowapi_limit)
 async def send_form(request: Request, participant: ParticipantSchema):
     return participant
