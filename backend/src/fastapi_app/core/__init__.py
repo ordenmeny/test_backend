@@ -1,11 +1,11 @@
 from fastapi_app.core.config import settings
 
-redis_password = settings.redis_password
+REDIS_PASSWORD = settings.REDIS_PASSWORD
 fastapi_docker = settings.fastapi_docker
 slowapi_limit = settings.slowapi_limit
 
 __all__ = [
-    "redis_password",
+    "REDIS_PASSWORD",
     "fastapi_docker",
     "slowapi_limit",
 ]

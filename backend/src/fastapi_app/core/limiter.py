@@ -6,10 +6,10 @@ from fastapi_app.core.config import settings
 if not settings.fastapi_docker:
     limiter = Limiter(
         key_func=get_remote_address,
-        storage_uri=f"redis://:{settings.redis_password}@localhost:6379",
+        storage_uri=f"redis://:{settings.REDIS_PASSWORD}@localhost:6379",
     )
 else:
     limiter = Limiter(
         key_func=get_remote_address,
-        storage_uri=f"redis://:{settings.redis_password}@redis:6379",
+        storage_uri=f"redis://:{settings.REDIS_PASSWORD}@redis:6379",
     )

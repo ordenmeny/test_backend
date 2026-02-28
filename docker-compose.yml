@@ -7,10 +7,12 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
     command: >
-      redis-server
+      sh -c "redis-server
       --appendonly yes
-      --requirepass redispassword
+      --requirepass ${REDIS_PASSWORD}"
 
 volumes:
   redis_data:
