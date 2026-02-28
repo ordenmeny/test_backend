@@ -8,7 +8,12 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "black>=26.1.0",
     "fastapi>=0.134.0",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.13.1",
+    "redis>=7.2.1",
+    "slowapi>=0.1.9",
     "uvicorn>=0.41.0",
 ]
 
