@@ -1,4 +1,14 @@
 services:
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: always
+    env_file:
+      - backend/.env
+    ports:
+      - "8000:8000"
+
   redis:
     image: redis:7-alpine
     container_name: fastapi_redis
@@ -7,12 +17,12 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
-    environment:
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-    command: >
-      sh -c "redis-server
-      --appendonly yes
-      --requirepass ${REDIS_PASSWORD}"
+    env_file:
+      - backend/.env
+    command:
+      - sh
+      - -c
+      - 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"'
 
 volumes:
   redis_data:

@@ -6,7 +6,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
 
 class Settings(BaseSettings):
     REDIS_PASSWORD: str
-    fastapi_docker: bool = False  # Работает ли fastapi-приложение через Docker
+    fastapi_docker: bool = True  # Работает ли fastapi-приложение через Docker
     slowapi_limit: str = "7/day"
 
     model_config = SettingsConfigDict(

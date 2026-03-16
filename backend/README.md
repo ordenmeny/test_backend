@@ -13,7 +13,12 @@ uv sync
 uv run uvicorn fastapi_app.main:app --reload
 ```
 
-### Запуск docker (пока только для запуска redis):
+### Запуск всего проекта через docker:
 ```
-docker compose --env-file backend/.env up -d
+docker compose up -d
+```
+
+### Просмотр логов 
+```
+docker compose logs app
 ```
