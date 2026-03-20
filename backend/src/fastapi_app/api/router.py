@@ -4,7 +4,7 @@ from .responses import ex_response
 from .schemas import ParticipantSchema
 from fastapi_app.core import slowapi_limit
 
-router = APIRouter()
+router = APIRouter(prefix="/api")
 
 @router.post("/send_form", responses=ex_response)
 @limiter.limit(slowapi_limit)
