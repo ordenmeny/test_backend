@@ -10,3 +10,12 @@ router = APIRouter(prefix="/api")
 @limiter.limit(slowapi_limit)
 async def send_form(request: Request, participant: ParticipantSchema):
     return participant
+
+
+@router.post("/check_data")
+async def send_form(request: Request):
+    return {
+        "client_host": request.client.host if request.client else None,
+        "x_forwarded_for": request.headers.get("x-forwarded-for"),
+        "x_real_ip": request.headers.get("x-real-ip"),
+    }
