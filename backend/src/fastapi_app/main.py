@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+
 from fastapi_app.api.router import router
 from fastapi_app.core.limiter import limiter
 import uvicorn
@@ -9,6 +11,7 @@ app = FastAPI()
 
 app.state.limiter = limiter
 app.add_middleware(SlowAPIMiddleware)
+app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="127.0.0.1")
 
 app.include_router(router)
 register_exception_handlers(app)
