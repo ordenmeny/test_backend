@@ -36,6 +36,9 @@ limit_request_field_size = 8190
 
 proc_name = "gunicorn_fastapi"
 
+forwarded_allow_ips = '*'
+
+
 def on_starting(server):  # new *
     """
     Вызывается перед запуском master процесса

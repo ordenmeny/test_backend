@@ -4,6 +4,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     restart: always
+    container_name: fastapi_app
     env_file:
       - backend/.env
     ports:
@@ -29,6 +30,7 @@ services:
       context: .
       dockerfile: proxy/Dockerfile
     restart: always
+    network_mode: host
     container_name: proxy_nginx
     depends_on:
       - app

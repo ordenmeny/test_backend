@@ -23,4 +23,4 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 EXPOSE 9000
 
-CMD ["uv", "run", "gunicorn", "fastapi_app.main:app", "-c", "backend/src/fastapi_app/gunicorn_conf.py"]
+CMD ["uv", "run", "gunicorn", "fastapi_app.main:app", "-c", "backend/src/fastapi_app/gunicorn_conf.py", "--forwarded-allow-ips", "*"]
